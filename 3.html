@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="情绪管家，贴心守护 - 随时随地，一键开启情绪舒缓模式，守护你的心理健康。">
+  <title>情绪管家，贴心守护 | 情绪舒缓与心理健康</title>
+  <style>
+    /* ----- 全局重置 & 基础响应式设置 ----- */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 优雅滚动 & 基础字体 */
+    html {
+      height: 100%;
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100%;
+      background: linear-gradient(145deg, #f9fafc 0%, #f0f4f8 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', Helvetica, 'Noto Sans', sans-serif;
+      line-height: 1.5;
+      color: #1e2a3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* 主容器 —— 卡片式弹性容器，完全自适应 */
+    .element {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* 主要内容区 —— 灵活响应式布局 (左右图文 / 上下堆叠) */
+    .frame {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2.5rem 3rem;
+      background: #ffffff;
+    }
+
+    /* 文字区块容器 */
+    .frame-wrapper {
+      flex: 1.2;
+      min-width: 240px;
+    }
+
+    /* 标题样式 - 动态缩放，完美适配 */
+    .text-wrapper {
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e3c72, #2b4c7c, #0f2c4f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+      text-wrap: balance;
+    }
+
+    /* 描述文字 —— 舒适阅读尺寸 */
+    .text-wrapper-2 {
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      font-weight: 400;
+      color: #2c3e4e;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+      max-width: 36rem;
+      text-wrap: pretty;
+    }
+
+    /* 图片自适应核心规则 */
+    .img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      flex: 1;
+      min-width: 180px;
+      object-fit: contain;
+      border-radius: 1.25rem;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.05));
+    }
+
+    /* 按钮外层容器 — 弹性居中 */
+    .div-wrapper {
+      padding: 1.25rem 2.5rem 2.5rem 2.5rem;
+      background: #ffffff;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 优雅交互按钮 + 触摸友好区域 */
+    .next-button {
+      background: linear-gradient(105deg, #ffe15e, #ffee2f);
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2rem;
+      min-width: 180px;
+      width: auto;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 8px 20px -8px rgba(0, 32, 64, 0.25);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .next-button .text-wrapper-3 {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: rgb(0, 0, 0);
+      font-weight: 600;
+      display: inline-block;
+      background: none;
+      -webkit-text-fill-color: rgb(0, 0, 0);
+      background-clip: unset;
+    }
+
+    /* 按钮悬停 & 点击效果（增强体验） */
+    .next-button:hover {
+      background: linear-gradient(105deg, #eddc1c, #f0ab23);
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px -10px rgba(240, 192, 32, 0.35);
+    }
+
+    .next-button:active {
+      transform: scale(0.97);
+      transition-duration: 0.1s;
+    }
+
+    /* 焦点样式 提升无障碍 */
+    .next-button:focus-visible {
+      outline: 3px solid #ffb74d;
+      outline-offset: 3px;
+    }
+
+    /* ========== 响应式断点：平板 & 手机 ========== */
+    @media (max-width: 900px) {
+      .frame {
+        padding: 2rem 1.8rem;
+        gap: 1.75rem;
+      }
+      .div-wrapper {
+        padding: 1rem 1.8rem 2rem 1.8rem;
+      }
+      .text-wrapper-2 {
+        max-width: 100%;
+      }
+    }
+
+    /* 移动端优雅堆叠，图文垂直排列，文字居中对齐（可选，更符合移动阅读） */
+    @media (max-width: 720px) {
+      body {
+        padding: 1rem;
+      }
+      .frame {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      .frame-wrapper {
+        text-align: center;
+        width: 100%;
+      }
+      .text-wrapper-2 {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .img {
+        max-width: 85%;
+        margin: 0 auto;
+      }
+      .next-button {
+        width: 100%;
+        max-width: 320px;
+        padding: 0.85rem 1.2rem;
+      }
+      .div-wrapper {
+        padding: 1rem 1.5rem 2rem;
+      }
+    }
+
+    /* 极小设备 (小于480px) 进一步紧凑，保持舒适 */
+    @media (max-width: 480px) {
+      .frame {
+        padding: 1.5rem 1rem;
+        gap: 1.2rem;
+      }
+      .text-wrapper {
+        margin-bottom: 0.5rem;
+      }
+      .img {
+        max-width: 95%;
+      }
+      .next-button {
+        min-width: unset;
+        width: 100%;
+        padding: 0.8rem 1rem;
+      }
+      .div-wrapper {
+        padding: 0.8rem 1rem 1.8rem;
+      }
+    }
+
+    /* 超大宽屏时限制内容宽度，保持呼吸感 */
+    @media (min-width: 1600px) {
+      .element {
+        max-width: 1400px;
+      }
+      .frame {
+        padding: 3rem 4rem;
+      }
+      .text-wrapper-2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* 辅助隐藏溢出 & 优雅滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      background: #e9eef3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #bdc4cc;
+      border-radius: 8px;
+    }
+
+    /* 提升图片懒加载视觉效果（如果图片加载慢，依然保持比例） */
+    img {
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <main class="element">
+    <section class="frame" aria-label="欢迎介绍 - 情绪管理与理性思考">
+      <div class="frame-wrapper">
+        <h1 class="text-wrapper">情绪管家，贴心守护</h1>
+        <p class="text-wrapper-2">随时随地，一键开启情绪舒缓模式，<br />守护你的心理健康。</p>
+      </div>
+      <!-- 图片自适应：设置 alt 属性提升无障碍，原图路径保留，但完全响应式缩放 -->
+      <img class="img" src="img/3.png" alt="内心宁静与情绪管理插画" loading="lazy" />
+    </section>
+    <div class="div-wrapper">
+      <button class="next-button" type="button" aria-label="下一步：探索更多情绪管理方法" id="nextBtn">
+        <span class="text-wrapper-3">下一步</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // 为“下一步”按钮添加点击跳转功能
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        window.location.href = '4.html';
+      });
+    }
+  </script>
+</body>
+</html>
